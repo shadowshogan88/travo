@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ticket Parser</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Vollkorn:wght@500&display=swap");
+
+      :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --paper: #f8fafc;
+        --accent: #d97706;
+        --accent-2: #0ea5a5;
+        --stroke: #e2e8f0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at top, #fff7ed 0%, #f1f5f9 45%, #e2e8f0 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 16px;
+      }
+
+      .shell {
+        width: min(960px, 100%);
+        background: rgba(248, 250, 252, 0.86);
+        border: 1px solid var(--stroke);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+        backdrop-filter: blur(6px);
+      }
+
+      .title {
+        font-family: "Vollkorn", "Times New Roman", serif;
+        font-size: clamp(28px, 4vw, 38px);
+        margin: 0 0 6px 0;
+      }
+
+      .subtitle {
+        margin: 0 0 24px 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 320px;
+        border: 1px solid var(--stroke);
+        border-radius: 14px;
+        padding: 16px;
+        font-family: "Space Grotesk", "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        background: #ffffff;
+        resize: vertical;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 12px 24px;
+        font-weight: 600;
+        background: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 100%);
+        color: white;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 30px rgba(217, 119, 6, 0.25);
+      }
+
+      .hint {
+        color: var(--muted);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <h1 class="title">Ticket Text Parser</h1>
+      <p class="subtitle">নিচের বক্সে টিকিটের টেক্সট পেস্ট করুন, তারপর রেজাল্ট দেখুন।</p>
+      <form class="form-grid" method="post" action="{% url 'ticket_result' %}">
+        {% csrf_token %}
+        <textarea
+          name="ticket_text"
+          placeholder="এখানে টিকিটের পুরো টেক্সট পেস্ট করুন..."
+          required
+        ></textarea>
+        <div class="actions">
+          <button type="submit">Extract Data</button>
+          <span class="hint">সাপোর্টেড ফিল্ড: TKT, NAME, ISSUED, CARRIER, IATA, EQUIV BDT, TOTAL BDT</span>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
